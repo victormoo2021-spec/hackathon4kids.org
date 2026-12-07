@@ -2,7 +2,9 @@
   Roster for /members: "Current team" then "Past team", in this order.
 
   To update: edit the entries below. Move someone to the past team with `current: false`.
-  Photos: square JPG in public/ (400x400 is plenty), path like '/first_last.jpg'. Owner approved photos (2026-12).
+  Photos and bios: easiest is to drop files in public/team/ named by first name, lowercase:
+    public/team/oliver.jpg (or .png/.webp, square, 400x400 is plenty) and public/team/oliver.txt (bio, plain text).
+  Those files win over the photo/bio fields below. Owner approved photos (2026-12).
   No school names in bios. A person with no bio or photo shows name + monogram only.
 */
 
@@ -16,7 +18,7 @@ export type Person = {
 }
 
 export const team: Person[] = [
-  { name: 'Aydin', current: true }, // bio + photo coming from owner
+  { name: 'Aydin', current: true }, // bio + photo: public/team/<name>.txt + .jpg
   {
     name: 'Victor',
     role: 'Vice President, Instructor',
@@ -25,10 +27,10 @@ export const team: Person[] = [
     tags: ['Intro to Algebra'],
     bio: 'Victor is a high school junior. He enjoys taekwondo and robotics, and has been coding since 6th grade. He has worked with Java, JavaScript, Python and C++.',
   },
-  { name: 'Ryan', current: true }, // bio + photo coming from owner
-  { name: 'Aarav', current: true }, // bio + photo coming from owner
-  { name: 'Oliver', current: true }, // bio + photo coming from owner
-  { name: 'Minkyul', current: true }, // bio + photo coming from owner
+  { name: 'Ryan', current: true }, // bio + photo: public/team/<name>.txt + .jpg
+  { name: 'Aarav', current: true }, // bio + photo: public/team/<name>.txt + .jpg
+  { name: 'Oliver', current: true }, // bio + photo: public/team/<name>.txt + .jpg
+  { name: 'Minkyul', current: true }, // bio + photo: public/team/<name>.txt + .jpg
   {
     name: 'Johnny',
     role: 'Co-President, Instructor',
