@@ -1,13 +1,15 @@
-// Contest announcement shown in the nav pill and on the home page.
-// Set active: false to hide both while no contest is planned.
+// Coding competition: nav tab, home section and /competition all read this.
+// Facts come from the poster (public/competition-winter-2027.jpg). Set active: false to hide the home section.
 export const contest = {
   active: true,
-  title: 'Our next coding contest is coming soon',
-  blurb:
-    'Contests run on Code.org, and students sign in with their Google Classroom account. See how it works so your child is ready on day one.',
-  href: '/code.org',
-  ctaLabel: 'See how the Code.org contest works',
-  navLabel: 'Coding contest',
+  title: '2027 Winter Coding Competition',
+  grades: 'K–5',
+  dates: 'January 4–10, 2027',
+  datesShort: 'Jan 4–10, 2027',
+  register: 'https://tinyurl.com/h4k-winter2027',
+  poster: '/competition-winter-2027.jpg',
+  href: '/competition',
+  navLabel: 'Coding competition',
 }
 
 export const MAILING_LIST = 'https://forms.gle/ou5o62fdUXCHUzxA8'

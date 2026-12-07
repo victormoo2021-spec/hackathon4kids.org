@@ -52,9 +52,8 @@ const { bg, s2, text, accent, glow } = INK
 // [paper, ink, ghost]
 export const INKS: Record<string, [string, string, string]> = {
   Code: [s2, accent, glow],
-  Build: [accent, bg, glow],
+  AI: [accent, bg, glow],
   Math: [s2, text, glow],
-  Physics: [glow, text, accent],
 }
 
 export function Courses() {

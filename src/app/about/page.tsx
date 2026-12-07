@@ -1,6 +1,4 @@
 import { FinalBand } from '../components/mdx-layout'
-import Card from './Card'
-import { team } from './team'
 import '../pages.css'
 
 export const metadata = {
@@ -9,7 +7,6 @@ export const metadata = {
 }
 
 export default function About() {
-  const people = team.filter((p) => !p.hidden)
   return (
     <div className="pg">
       <section className="pg-yellow pg-hero grid-x">
@@ -35,16 +32,6 @@ export default function About() {
         </div>
       </section>
 
-      {people.length > 0 && (
-        <section id="instructors" className="pg-sec scroll-mt-24" style={{ paddingTop: 0 }} aria-labelledby="instructors-h">
-          <div className="grid-x">
-            <h2 id="instructors-h" data-m="head" className="t-h2 pg-col-8" style={{ gridColumn: '1 / -1' }}>Instructors</h2>
-            <ul className="pg-people" style={{ gridColumn: '1 / -1' }}>
-              {people.map((p, i) => <Card key={p.name} person={p} i={i} />)}
-            </ul>
-          </div>
-        </section>
-      )}
 
       <FinalBand />
     </div>

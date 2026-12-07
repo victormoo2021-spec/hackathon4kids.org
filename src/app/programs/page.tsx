@@ -15,16 +15,10 @@ export const metadata = {
 }
 
 const blurbs: Record<Course, string> = {
-  Python: 'A first text-based programming language, written and run line by line.',
-  'Game Development': 'Using code to design and build games.',
-  Robotics: 'Writing programs that control a real robot.',
-  'Git + GitHub': 'The tools programmers use to save, track, and share their code.',
-  'AP CSA': 'Java programming, following the AP Computer Science A course.',
+  'Intro to Python Programming': 'A first text-based programming language, written and run line by line.',
+  'Intro to Java / AP CSA': 'Java programming, following the AP Computer Science A course.',
+  'Intro to AI / Machine Learning': 'How computers learn patterns from data, and how AI systems are put together.',
   'Intro to Algebra': 'Variables, expressions, and equations, the start of algebra.',
-  'AMC 8': 'Practice for the AMC 8 middle school math competition.',
-  'AMC 10': 'Practice for the AMC 10 math competition.',
-  'Intro to Physics': 'How things move, and the forces that move them.',
-  'AP Physics 1': 'Mechanics, following the AP Physics 1 course.',
 }
 
 // Anchor ids: lowercase, runs of non-alphanumerics become "-": "Git + GitHub" -> git-github, "AMC 8" -> amc-8.
