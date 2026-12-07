@@ -113,7 +113,7 @@ export default function Proof({ name, col = 0, paper = INK.s2, ink = INK.text, g
     }
   }, [name, col, paper, ink, ghost, yellow])
   return (
-    <Link ref={link} href={`/programs#${slug(name)}`} className={className ? `proof ${className}` : 'proof'}>
+    <Link ref={link} href={`/courses#${slug(name)}`} className={className ? `proof ${className}` : 'proof'}>
       <canvas ref={cv} aria-hidden style={{ display: 'block', width: '100%', aspectRatio: '1' }} />
       {children}
     </Link>

@@ -1,12 +1,16 @@
 import Link from 'next/link'
+import Image from 'next/image'
+import posterImg from 'public/competition-winter-2027.jpg'
+import { contest } from '../../content/contest'
 import EmailCta from '../EmailCta'
 import { categories, type Course } from '../../content/courses'
 import HeroSheet from './HeroSheet'
 import Proof from './Proof'
-import { Crowd, JoinFx } from './Lazy'
+import { JoinFx } from './Lazy'
 import { INK } from '../../press/ink'
 import './scenes.css'
 
+const POSTER_ALT = 'Poster: Hackathon4Kids 2027 Winter Coding Competition, kindergarten to 5th grade, January 4th to 10th. Free to participate. Progress at your own pace through code.org. Top achievers in each age group win prizes. Register at tinyurl.com/h4k-winter2027.'
 const H1 = ['Free', 'coding', 'classes']
 
 export function Hero() {
@@ -19,7 +23,7 @@ export function Hero() {
             <span key={w} data-t={w} className="ln" style={{ '--n': i } as React.CSSProperties}>{w}</span>
           ))}
         </h1>
-        <p className="t-slab hero-slab">Grades 3–8</p>
+        <p className="t-slab hero-slab">Grades 3–8 · Online</p>
         <div className="hero-cta" id="hero-cta">
           <EmailCta size="lg" />
           <Link href="#courses" className="lnk t-body">See the courses</Link>
@@ -63,7 +67,7 @@ export function Courses() {
       <div className="grid-x">
         <div className="courses-head">
           <h2 id="courses-title" className="t-h2 plate" data-m="head" data-plate data-t="Courses">Courses</h2>
-          <Link href="/programs" className="lnk t-body">All programs</Link>
+          <Link href="/courses" className="lnk t-body">All courses</Link>
         </div>
         <ul className="tiles" data-m="tiles">
           {categories.flatMap((c) =>
@@ -86,19 +90,25 @@ export function Courses() {
   )
 }
 
-export function Class() {
+export function Competition() {
   return (
-    <section id="class-size" aria-labelledby="class-title" className="band">
-      <div className="grid-x class-grid">
-        <div className="crowd">
-          <Crowd />
-          <noscript><div className="crowd-css" aria-hidden>{Array.from({ length: 20 }, (_, i) => <i key={i} className="dot" />)}<b className="dot" /></div></noscript>
-        </div>
-        <div className="class-text">
-          <h2 id="class-title" className="t-fact class-fact" aria-label="One instructor. Up to 20 kids" data-m="head">
-            <span aria-hidden><b className="acc">1</b> instructor</span> <span aria-hidden>Up to <span data-crowd-n>20</span> kids</span>
-          </h2>
-          <p className="t-body">Classes run in person and online</p>
+    <section id="competition" aria-labelledby="competition-title" className="band">
+      <div className="grid-x comp-grid">
+        <Link href={contest.href} className="comp-poster">
+          <Image src={posterImg} alt={POSTER_ALT} sizes="(min-width: 48rem) 33vw, 320px" />
+        </Link>
+        <div className="comp-text">
+          <h2 id="competition-title" className="t-h2 plate" data-m="head" data-plate data-t={contest.title}>{contest.title}</h2>
+          <p className="t-slab comp-slab">Grades {contest.grades} · <span className="nw">{contest.datesShort}</span> · Free</p>
+          <p className="t-body">Kids work at their own pace on Code.org. Top achievers in each age group win prizes.</p>
+          <div className="comp-cta">
+            <div className="cta">
+              <a href={contest.register} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                Register<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <Link href={contest.href} className="lnk t-body">How it works</Link>
+          </div>
         </div>
       </div>
     </section>

@@ -78,7 +78,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--sans); }
 .courses-head h2 { margin: 0; }
 .tiles { grid-column: 1 / -1; list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 47.99rem) { .courses-head + .tiles { margin-top: 24px; } }
-@media (min-width: 48rem) { .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } }
+@media (min-width: 48rem) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 @media (min-width: 64rem) { .tiles { gap: 24px; } }
 /* GSAP owns `transform` AND zeroes translate/scale on any element it tweens, so the box, hover and press live on the inner link, not the li it scrubs. */
 .tile { min-width: 0; }
@@ -100,22 +100,19 @@ body { background: var(--bg); color: var(--text); font-family: var(--sans); }
 @media (min-width: 48rem) { .bar { min-height: 64px; } }
 .tile-a:focus-visible { outline-offset: 4px; }
 
-/* ---- class band ---- */
+/* ---- competition ---- */
 .hs { -webkit-mask-image: linear-gradient(black calc(100% - 72px), transparent); mask-image: linear-gradient(black calc(100% - 72px), transparent); }
-.class-grid { align-items: center; row-gap: 32px; }
-.class-text { grid-column: 1 / -1; order: 2; }
-.crowd { position: relative; grid-column: 1 / -1; order: 1; width: 100%; max-width: 27.5rem; justify-self: start; }
-.crowd-css { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8%; aspect-ratio: 5 / 5.6; padding: 6%; }
-.crowd-css i { border-radius: 50%; background: var(--text); aspect-ratio: 1; align-self: center; }
-.crowd-css b { position: absolute; right: auto; left: 42.5%; bottom: 0; width: 15%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
-.band .class-fact { margin: 0 0 24px; font-size: clamp(2.5rem, 11.6vw, 6rem); overflow-wrap: normal; color: var(--text); }
-.class-fact > span { display: block; }
-.class-text .t-body { margin: 0; color: var(--text-2); }
-[data-crowd-n] { display: inline-block; min-width: 2ch; font-variant-numeric: tabular-nums; }
-@media (min-width: 64rem) {
-  .crowd { grid-column: 1 / 6; order: 0; } .class-text { grid-column: 6 / -1; order: 0; }
-  .band .class-fact { font-size: min(7.5rem, calc(7.2vw + .2rem)); margin-bottom: 32px; }
-}
+.comp-grid { align-items: center; row-gap: 32px; }
+.comp-poster { grid-column: 1 / -1; display: block; width: 100%; max-width: 20rem; border: 1px solid var(--line); border-radius: var(--r-tile); overflow: clip; }
+.comp-poster img { display: block; width: 100%; height: auto; }
+.comp-poster:focus-visible { outline-offset: 4px; }
+.comp-text { grid-column: 1 / -1; }
+.comp-text .plate { margin: 0; }
+.nw { white-space: nowrap; }
+.comp-slab { margin: 24px 0 0; color: var(--accent); }
+.comp-text .t-body { margin: 16px 0 0; color: var(--text-2); }
+.comp-cta { margin-top: 32px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+@media (min-width: 48rem) { .comp-poster { grid-column: 1 / 5; } .comp-text { grid-column: 5 / -1; } .band .comp-text .plate { font-size: clamp(1.75rem, 4.4vw, 4.5rem); } }
 
 /* ---- faq ---- */
 .faq { align-items: start; row-gap: 32px; }

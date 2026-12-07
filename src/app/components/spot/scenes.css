@@ -19,7 +19,6 @@
 .statement .t-stmt { grid-column: 1 / -1; margin: 0; }
 .w { display: inline-block; }
 .acc { color: var(--accent); }
-[data-crowd-n] { display: inline-block; min-width: 2ch; font-variant-numeric: tabular-nums; }
 
 /* ---- join band: no-JS and reduced motion show the finished accent band; JoinFx owns the sequence. ---- */
 .final .btn-primary { background: var(--bg); color: var(--text); }

@@ -7,23 +7,19 @@ export type FaqItem = { q: string; a: string; link?: { href: string; label: stri
 export const faq: FaqItem[] = [
   {
     q: 'Does it cost anything?',
-    a: 'No. Hackathon4Kids classes and contests are free.',
+    a: 'No. Hackathon4Kids classes and the coding competition are free.',
   },
   {
     q: 'Who can join?',
-    a: 'Kids in grades 3 to 8 in the Bay Area.',
+    a: 'Classes are for kids in grades 3 to 8. The coding competition is for grades K to 5.',
   },
   {
     q: 'Where do classes happen?',
-    a: 'Classes are offered both in person and online.',
+    a: 'All classes are online.',
   },
   {
     q: 'Who teaches the classes?',
     a: 'High school students teach them. We started in 2018, when two high school students founded Hackathon4Kids.',
-  },
-  {
-    q: 'How big are the classes?',
-    a: 'Each class has one instructor and up to 20 students.',
   },
   {
     q: 'When are the classes?',
@@ -32,7 +28,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: 'How do I sign up?',
-    a: 'Parents or guardians can join our mailing list. We only email you when a new program or contest opens.',
+    a: 'Parents or guardians can join our mailing list. We only email you when a new class or competition opens.',
     link: { href: MAILING_LIST, label: 'Join the mailing list' },
   },
   {
@@ -40,9 +36,9 @@ export const faq: FaqItem[] = [
     a: 'We use it only to send Hackathon4Kids updates. We never sell it or share it.',
   },
   {
-    q: 'How do the contests work?',
-    a: 'Contests run on Code.org. Our contest page has the instructions.',
-    link: { href: '/code.org', label: 'See the contest instructions' },
+    q: 'How does the coding competition work?',
+    a: 'Kids in grades K to 5 work at their own pace on Code.org, and top achievers in each age group win prizes. The competition page has the dates and sign-in steps.',
+    link: { href: '/competition', label: 'See the coding competition' },
   },
   {
     q: 'How can I help or donate?',
