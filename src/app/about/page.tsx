@@ -23,7 +23,7 @@ export default function About() {
             <p data-m="rise" className="t-body">
               Hackathon4Kids was founded in 2018 by two high-school students who wanted to help students in their community by teaching programming. Since then, the team has grown in size, and Hackathon4Kids has grown by leaps and bounds, in both outreach and offerings. This is a labor of love, built and run by students who are driven to create a powerful impact in their local community and beyond.
             </p>
-            <h2 className="t-h2 mt-12">Free, always</h2>
+            <h2 className="t-h2 pg-sub mt-12">Free, always</h2>
             <p className="t-body">Every Hackathon4Kids class and competition is free. Donations go toward helping underprivileged children.</p>
             <p className="mt-4">
               <a href={`mailto:${EMAIL}?subject=Helping%20Hackathon4Kids`} className="pg-link">Email us to help or donate</a>

@@ -23,7 +23,7 @@ export default function Members() {
       {groups.map((g) => (
         <section key={g.id} className="pg-sec" style={{ paddingTop: 0 }} aria-labelledby={`team-${g.id}`}>
           <div className="grid-x">
-            <h2 id={`team-${g.id}`} data-m="head" className="t-h2" style={{ gridColumn: '1 / -1' }}>{g.title}</h2>
+            <h2 id={`team-${g.id}`} data-m="head" className="t-h2 pg-sub" style={{ gridColumn: '1 / -1' }}>{g.title}</h2>
             <ul className="pg-people" style={{ gridColumn: '1 / -1' }}>
               {g.people.map((p) => <Card key={p.name} person={p} />)}
             </ul>

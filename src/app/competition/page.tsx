@@ -33,13 +33,13 @@ export default function Competition() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
 
-            <h2 className="t-h2 mt-12">How it works</h2>
+            <h2 className="t-h2 pg-sub mt-12">How it works</h2>
             <p className="t-body">Kids in grades K to 5 work through Code.org at their own pace during the competition week. Top achievers in each age group win prizes.</p>
 
-            <h2 className="t-h2 mt-12">Free to join</h2>
+            <h2 className="t-h2 pg-sub mt-12">Free to join</h2>
             <p className="t-body">The competition is free, like every Hackathon4Kids class. It&apos;s run by high-school students.</p>
 
-            <h2 className="t-h2 mt-12">Signing in to Code.org</h2>
+            <h2 className="t-h2 pg-sub mt-12">Signing in to Code.org</h2>
             <p className="t-body">Sign in with your child&apos;s Google Classroom account.</p>
             <ol className="pg-steps">
               <li><p className="t-body">Go to <a href="https://studio.code.org/" className="pg-inline">studio.code.org</a> and click <strong>Sign In</strong>.</p></li>

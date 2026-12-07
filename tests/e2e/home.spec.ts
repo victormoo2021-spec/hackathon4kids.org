@@ -22,7 +22,7 @@ test.describe('home sections', () => {
   })
 
   test('section order', async ({ page }) => {
-    const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id))
+    const ids = await page.locator('main .spot > section[id]').evaluateAll((els) => els.map((e) => e.id))
     expect(ids).toEqual(['hero', 'statement', 'courses', 'competition', 'faq', 'join'])
   })
 
@@ -38,7 +38,7 @@ test.describe('home sections', () => {
   test('#competition: heading, register, how it works, poster', async ({ page }) => {
     const c = page.locator('section#competition')
     await expect(c.getByRole('heading', { level: 2, name: '2027 Winter Coding Competition' })).toBeAttached()
-    const reg = c.getByRole('link', { name: /Register/ }).first()
+    const reg = c.getByRole('link', { name: /^Register/ })
     await expect(reg).toHaveAttribute('href', REGISTER)
     await expect(reg).toHaveAttribute('target', '_blank')
     await expect(c.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '/competition')

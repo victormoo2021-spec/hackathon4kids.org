@@ -42,12 +42,14 @@
 
 /* competition: text + poster */
 .pg-split-text { grid-column: 1 / -1; }
-.pg-poster { grid-column: 1 / -1; margin: 48px 0 0; width: min(100%, 320px); }
+.pg-poster { grid-column: 1 / -1; order: -1; margin: 0 0 48px; width: min(100%, 320px); }
+/* section headings under a page h1: one step down so they never outsize it */
+.pg h2.pg-sub { font-size: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
 .pg-poster a { display: block; background: var(--s2); border: 1px solid var(--line); border-radius: var(--r-chip); overflow: clip; }
 .pg-poster img { display: block; width: 100%; height: auto; }
 @media (min-width: 64rem) {
-  .pg-split-text { grid-column: 1 / span 7; }
-  .pg-poster { grid-column: 9 / span 4; margin-top: 0; width: 100%; }
+  .pg-split-text { grid-column: 1 / span 7; grid-row: 1; }
+  .pg-poster { grid-column: 9 / span 4; grid-row: 1; margin: 0; width: 100%; }
 }
 .pg-inline { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
 @media (hover: hover) and (pointer: fine) { .pg-inline:hover { color: var(--accent); } }

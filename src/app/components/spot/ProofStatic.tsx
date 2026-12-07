@@ -5,7 +5,7 @@ import { INK } from '../../press/ink'
 import { fields, rest } from './fields'
 import { paintProof } from './paint2d'
 
-// Frame-0 proof, Canvas2D only (no GL, no ticker, no link). For /programs and /about.
+// Frame-0 proof, Canvas2D only (no GL, no ticker, no link). For /courses.
 export default function ProofStatic({ name, size = 96, paper = INK.s2, ink = INK.text, ghost = INK.glow, yellow = INK.accent, className }: {
   name: Course; size?: number; paper?: string; ink?: string; ghost?: string; yellow?: string; className?: string
 }) {
