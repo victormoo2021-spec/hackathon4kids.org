@@ -14,7 +14,7 @@ export default function NotFound() {
           <p className="t-body mt-2">This page does not exist or has moved</p>
           <div className="row">
             <Link href="/" className="btn btn-primary">Home</Link>
-            <Link href="/programs" className="pg-link">Programs</Link>
+            <Link href="/courses" className="pg-link">Courses</Link>
           </div>
         </div>
         <div aria-hidden className="nf-misprint"><i /><i /><b className="dot" /><b className="dot" /></div>

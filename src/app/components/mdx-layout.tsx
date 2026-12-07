@@ -17,7 +17,7 @@ export default function MdxLayout({ children }: { children: React.ReactNode }) {
   )
 }
 
-// Accent closing band shared by /about and /programs.
+// Accent closing band shared by /about, /courses, /members and /competition.
 export function FinalBand({ children }: { children?: React.ReactNode }) {
   return (
     <section className="pg-final" aria-labelledby="final-h">

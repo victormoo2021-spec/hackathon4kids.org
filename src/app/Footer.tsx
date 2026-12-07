@@ -14,9 +14,10 @@ export default function Footer() {
         <nav aria-label="Footer" className="foot-nav">
           <h2 className="t-h3">Explore</h2>
           <ul>
-            <li><Link href="/programs" className="f-link t-body">Programs</Link></li>
+            <li><Link href="/courses" className="f-link t-body">Courses</Link></li>
+            <li><Link href="/members" className="f-link t-body">Members</Link></li>
             <li><Link href="/about" className="f-link t-body">About</Link></li>
-            {contest.active && <li><Link href={contest.href} className="f-link t-body">{contest.navLabel}</Link></li>}
+            <li><Link href={contest.href} className="f-link t-body">{contest.navLabel}</Link></li>
             <li><Link href="/#faq" className="f-link t-body">FAQ</Link></li>
           </ul>
         </nav>

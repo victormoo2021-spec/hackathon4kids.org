@@ -11,9 +11,10 @@ import { contest, MAILING_LIST } from './content/contest'
 const EMAIL = 'hackathon4kidsevent@gmail.com'
 
 const links = [
-  { href: '/programs', label: 'Programs' },
+  { href: '/courses', label: 'Courses' },
+  { href: '/members', label: 'Members' },
   { href: '/about', label: 'About' },
-  ...(contest.active ? [{ href: contest.href, label: contest.navLabel }] : []),
+  { href: contest.href, label: contest.navLabel },
 ]
 
 export default function Navigation() {

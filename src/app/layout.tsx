@@ -22,10 +22,10 @@ export const metadata: Metadata = {
     template: '%s · Hackathon4Kids',
   },
   description:
-    'Free coding and STEM classes for kids in grades 3-8 in the Bay Area, face-to-face and virtual, taught by high-school students. Join the mailing list to hear about the next program.',
+    'Free coding and STEM classes for kids in grades 3-8 online, taught by high-school students. Join the mailing list to hear about the next course.',
   openGraph: {
     title: 'Hackathon4Kids | Free coding classes, grades 3-8',
-    description: 'Free coding and STEM classes for kids in grades 3-8 in the Bay Area, taught by high-school students.',
+    description: 'Free coding and STEM classes for kids in grades 3-8 online, taught by high-school students.',
     url: '/',
     siteName: 'Hackathon4Kids',
     type: 'website',

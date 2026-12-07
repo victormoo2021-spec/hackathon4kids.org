@@ -1,4 +1,4 @@
-/* Inner pages: /about /programs /code.org 404. Phosphor tokens only; surface steps and hairlines, no shadows. */
+/* Inner pages: /courses /competition /about /members 404. Phosphor tokens only; surface steps and hairlines, no shadows. */
 .pg { background: var(--bg); color: var(--text); font-family: var(--sans); }
 .pg-hero { padding-top: calc(64px + clamp(32px, 6vw, 96px)); padding-bottom: clamp(48px, 7vw, 96px); }
 .pg-yellow { background: var(--bg); }
@@ -20,8 +20,7 @@
 
 /* proof swatch (static; the tile ink pairs) */
 .pg-proof { width: 96px; height: 96px; flex: none; border: 1px solid var(--line); border-radius: var(--r-chip); overflow: clip; }
-.cat-code { background: var(--s2); } .cat-build { background: var(--accent); }
-.cat-math { background: var(--s2); } .cat-physics { background: var(--glow); }
+.cat-code, .cat-math { background: var(--s2); }
 
 .pg-cat { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; }
 .pg-cat:first-of-type { margin-top: 32px; }
@@ -31,18 +30,33 @@
 .pg-course:target .pg-proof { border-color: var(--accent); }
 .pg-course p { margin: 6px 0 0; color: var(--text-2); }
 
-.pg-people { display: grid; gap: var(--gutter); grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 32px 0 0; padding: 0; }
-@media (min-width: 64rem) { .pg-people { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.pg-card { background: var(--s2); border: 1px solid var(--line); border-radius: var(--r-tile); padding: 16px; display: flex; flex-direction: column; gap: 12px; height: 100%; }
-.pg-card .pg-proof { width: 96px; height: 96px; }
-.pg-card p { margin: 4px 0 0; color: var(--text-2); }
+.pg-people { display: grid; gap: var(--gutter); grid-template-columns: 1fr; align-items: start; list-style: none; margin: 32px 0 0; padding: 0; }
+@media (min-width: 40rem) { .pg-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .pg-people { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pg-card { background: var(--s2); border: 1px solid var(--line); border-radius: var(--r-tile); padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.pg-card h3 { margin: 8px 0 0; }
+.pg-card p { margin: 0; }
+.pg-avatar { width: 88px; height: 88px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--s3); }
+.pg-mono { display: grid; place-items: center; background: var(--s3); color: var(--text); font-size: 2rem; line-height: 1; }
+.pg-tags { color: var(--text-3); }
+
+/* competition: text + poster */
+.pg-split-text { grid-column: 1 / -1; }
+.pg-poster { grid-column: 1 / -1; margin: 48px 0 0; width: min(100%, 320px); }
+.pg-poster a { display: block; background: var(--s2); border: 1px solid var(--line); border-radius: var(--r-chip); overflow: clip; }
+.pg-poster img { display: block; width: 100%; height: auto; }
+@media (min-width: 64rem) {
+  .pg-split-text { grid-column: 1 / span 7; }
+  .pg-poster { grid-column: 9 / span 4; margin-top: 0; width: 100%; }
+}
+.pg-inline { color: var(--text); text-decoration: underline; text-underline-offset: .2em; }
+@media (hover: hover) and (pointer: fine) { .pg-inline:hover { color: var(--accent); } }
 
 .pg-flyers { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
 .pg-flyers figure { margin: 0; width: min(100%, 280px); }
 .pg-flyers a { display: block; background: var(--s2); border: 1px solid var(--line); border-radius: var(--r-chip); overflow: clip; min-height: 44px; }
 .pg-flyers img { display: block; width: 100%; height: auto; }
 .pg-flyers figcaption { margin-top: 12px; color: var(--text-2); }
-.pg-contest { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 
 .pg-final { background: var(--accent); color: var(--bg); padding-block: var(--pad-y); }
 .pg-final .lockup { margin-top: 40px; }
@@ -93,3 +107,4 @@
 @media (min-width: 64rem) { .nf-text { grid-column: 1 / span 7; } .nf-misprint { grid-column: 9 / span 4; margin-top: 0; } }
 .pg-hero h1.t-h1 { font-size: clamp(2.75rem, 1rem + 7.5vw, 6.5rem); overflow-wrap: normal; }
 .nf h1, .pg h3, .pg h4 { text-transform: none; font-stretch: 100%; }
+@media (min-width: 64rem) { .pg-hero.pg-hero-short { min-height: 0; } }
