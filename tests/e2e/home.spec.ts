@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { CONTACT_EMAIL, MAILING_LIST } from './routes'
-import { armed } from './helpers'
+import { CONTACT_EMAIL, COURSE_IDS, MAILING_LIST, REGISTER } from './routes'
 
 const STATEMENT = 'Started in 2018 by two high-school students. Still taught by high-school students. Still free, in the Bay Area.'
 const DONATE = `mailto:${CONTACT_EMAIL}?subject=Helping%20Hackathon4Kids`
@@ -10,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test.describe('home sections', () => {
-  for (const id of ['hero', 'statement', 'courses', 'class-size', 'faq', 'join']) {
+  for (const id of ['hero', 'statement', 'courses', 'competition', 'faq', 'join']) {
     test(`#${id} exists`, async ({ page }) => {
       await expect(page.locator(`section#${id}`)).toBeAttached()
     })
@@ -22,18 +21,28 @@ test.describe('home sections', () => {
     expect(await page.locator('section#statement .w').count()).toBe(18)
   })
 
-  test('crowd numeral: SSR 20, 0 above the scene once armed, 20 when the canvas has scrolled in', async ({ page }) => {
-    const n = page.locator('#class-size [data-crowd-n]')
-    await expect(n).toHaveText('20') // SSR text
-    await page.goto('/?gate')
-    await armed(page)
-    await page.evaluate(() => scrollTo(0, 0))
-    await expect(n).toHaveText('0', { timeout: 8000 })
-    // canvas bottom at 60% of the viewport: past the scene end (bottom 75%) at every viewport height
-    await page.evaluate(() => { const b = document.querySelector('#class-size canvas')!.getBoundingClientRect(); scrollTo(0, scrollY + b.bottom - innerHeight * 0.6) })
-    await expect(n).toHaveText('20', { timeout: 8000 })
-    await page.evaluate(() => scrollTo(0, 0))
-    await expect(n).toHaveText('0', { timeout: 8000 })
+  test('section order', async ({ page }) => {
+    const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id))
+    expect(ids).toEqual(['hero', 'statement', 'courses', 'competition', 'faq', 'join'])
+  })
+
+  test('no class-size section or crowd canvas', async ({ page }) => {
+    await expect(page.locator('#class-size, [data-crowd-n]')).toHaveCount(0)
+  })
+
+  test('course tiles: exactly four, linking to course anchors', async ({ page }) => {
+    const hrefs = await page.locator('section#courses a[href^="/courses#"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')))
+    expect(hrefs).toEqual(COURSE_IDS.map((id) => `/courses#${id}`))
+  })
+
+  test('#competition: heading, register, how it works, poster', async ({ page }) => {
+    const c = page.locator('section#competition')
+    await expect(c.getByRole('heading', { level: 2, name: '2027 Winter Coding Competition' })).toBeAttached()
+    const reg = c.getByRole('link', { name: /Register/ }).first()
+    await expect(reg).toHaveAttribute('href', REGISTER)
+    await expect(reg).toHaveAttribute('target', '_blank')
+    await expect(c.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '/competition')
+    await expect(c.locator('img[alt^="Poster:"]').first()).toBeAttached()
   })
 
   test('hero contains the h1', async ({ page }) => {
@@ -105,13 +114,16 @@ test.describe('FAQ', () => {
     await expect(item).not.toHaveAttribute('open', '')
   })
 
-  test('answers mention free and 20', async ({ page }) => {
+  test('answers: free, grades, online, no class-size question', async ({ page }) => {
     await faq(page)
       .locator('details')
       .evaluateAll((els) => els.forEach((e) => ((e as HTMLDetailsElement).open = true)))
     // content check: textContent ignores the ::details-content open animation (innerText raced it)
-    const text = ((await faq(page).textContent()) ?? '').toLowerCase()
-    expect(text).toContain('free')
-    expect(text).toContain('20')
+    const text = (await faq(page).textContent()) ?? ''
+    expect(text.toLowerCase()).toContain('free')
+    expect(text).toContain('grades 3 to 8')
+    expect(text).toContain('K to 5')
+    expect(text).toContain('All classes are online.')
+    expect(text).not.toContain('How big are the classes?')
   })
 })

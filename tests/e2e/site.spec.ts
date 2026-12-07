@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { CONTACT_EMAIL, MAILING_LIST, ROUTES } from './routes'
+import { CONTACT_EMAIL, COURSE_IDS, MAILING_LIST, REGISTER, ROUTES } from './routes'
 import { expectNoOverflow, scrollThrough, trackErrors } from './helpers'
 
 for (const route of ROUTES) {
@@ -10,6 +10,11 @@ for (const route of ROUTES) {
 
     test('has the expected title', async ({ page }) => {
       await expect(page).toHaveTitle(route.title)
+    })
+
+    test('never claims in-person classes or class-size facts', async ({ page }) => {
+      const text = (await page.locator('body').textContent()) ?? ''
+      expect(text).not.toMatch(/in person|in-person|up to 20 (kids|students)|one instructor per/i)
     })
 
     test('has exactly one h1 and main#main', async ({ page }) => {
@@ -76,8 +81,10 @@ test.describe('navigation', () => {
     test.skip(({ isMobile }) => isMobile)
 
     for (const [name, path] of [
-      ['Programs', '/programs'],
+      ['Courses', '/courses'],
+      ['Members', '/members'],
       ['About', '/about'],
+      ['Coding competition', '/competition'],
     ] as const) {
       test(`${name} link goes to ${path} and is aria-current`, async ({ page }) => {
         await page.goto('/')
@@ -87,10 +94,13 @@ test.describe('navigation', () => {
       })
     }
 
-    test('Contest link goes to /code.org', async ({ page }) => {
+    test('nav and footer list the four links in order', async ({ page }) => {
       await page.goto('/')
-      await page.locator('header nav').getByRole('link', { name: /contest/i }).first().click()
-      await expect(page).toHaveURL(/\/code\.org$/)
+      for (const root of ['header nav', 'footer']) {
+        const hrefs = await page.locator(`${root} a[href^="/"]`).evaluateAll((els) => els.map((e) => e.getAttribute('href')))
+        const want = ['/courses', '/members', '/about', '/competition']
+        expect(hrefs.filter((h) => want.includes(h!))).toEqual(want)
+      }
     })
   })
 
@@ -111,13 +121,13 @@ test.describe('navigation', () => {
       await expect(toggle).toBeFocused()
     })
 
-    test('choosing Programs navigates and closes the menu', async ({ page }) => {
+    test('choosing Courses navigates and closes the menu', async ({ page }) => {
       await page.goto('/')
       const toggle = page.locator('header button[aria-expanded]').first()
       await toggle.click()
       const menu = page.locator(`#${await toggle.getAttribute('aria-controls')}`)
-      await menu.getByRole('link', { name: 'Programs' }).click()
-      await expect(page).toHaveURL(/\/programs$/)
+      await menu.getByRole('link', { name: 'Courses' }).click()
+      await expect(page).toHaveURL(/\/courses$/)
       await expect(toggle).toHaveAttribute('aria-expanded', 'false')
       await expect(menu).toBeHidden()
     })
@@ -125,29 +135,57 @@ test.describe('navigation', () => {
 })
 
 test.describe('page content', () => {
-  test('about lists instructors by first name with no photos', async ({ page }) => {
-    await page.goto('/about#instructors')
-    const section = page.locator('#instructors')
-    await expect(section).toBeAttached()
-    const people = section.locator('ul > li')
-    expect(await people.count()).toBeGreaterThan(0)
-    // minors' privacy: first name + role/grade only, no images
-    const first = await people.first().textContent()
-    expect(first).toContain('Johnny')
-    expect(first).toMatch(/Senior/)
-    expect(first).toMatch(/Instructor/)
-    expect(await section.locator('img, picture, [style*="background-image"]').count()).toBe(0)
+  test('legacy URLs redirect permanently', async ({ request }) => {
+    for (const [from, to] of [['/programs', '/courses'], ['/code.org', '/competition']]) {
+      const res = await request.get(from, { maxRedirects: 0 })
+      expect(res.status()).toBe(308)
+      expect(res.headers().location).toMatch(new RegExp(`${to}$`))
+    }
   })
 
-  test('contest page links to Code.org resources', async ({ page }) => {
-    await page.goto('/code.org')
-    await expect(page.locator('a[href="https://studio.code.org/"]').first()).toBeAttached()
+  test('courses page: heading, facts, anchors, one flier, no stale claims', async ({ page }) => {
+    await page.goto('/courses')
+    await expect(page.getByRole('heading', { level: 1, name: 'Courses' })).toBeVisible()
+    const main = page.locator('main')
+    await expect(main).toContainText("Courses change each year. Here's what we offered last year:")
+    for (const t of ['Grades 3\u20138', 'Free', 'Online']) await expect(main).toContainText(t)
+    for (const id of COURSE_IDS) await expect(page.locator(`#${id}`)).toBeAttached()
+    const fliers = page.locator('main figure a[href="/flyer-summer-2026.jpg"]')
+    await expect(fliers).toHaveCount(1)
+    expect((await main.textContent()) ?? '').not.toMatch(/in person|up to 20|one instructor|contest/i)
   })
 
-  test('programs page links flyers to full-size images', async ({ page }) => {
-    await page.goto('/programs')
-    const flyers = page.locator('main a[href$=".png"], main a[href$=".jpg"], main a[href$=".jpeg"], main a[href$=".webp"]')
-    expect(await flyers.count()).toBeGreaterThan(0)
+  test('competition page: facts, register, poster, Code.org steps', async ({ page }) => {
+    await page.goto('/competition')
+    await expect(page.getByRole('heading', { level: 1, name: 'Coding competition' })).toBeVisible()
+    const main = page.locator('main')
+    for (const t of ['Grades K\u20135', 'January 4\u201310, 2027', 'Free']) await expect(main).toContainText(t)
+    await expect(main.getByRole('link', { name: /Register/ }).first()).toHaveAttribute('href', REGISTER)
+    await expect(main.locator('a[href="/competition-winter-2027.jpg"]').first()).toBeAttached()
+    const steps = main.locator('ol')
+    await expect(steps.locator('> li')).toHaveCount(3)
+    await expect(steps.locator('a[href="https://studio.code.org/"]').first()).toBeAttached()
+  })
+
+  test('about page: student-run story, link to members, no grade facts', async ({ page }) => {
+    await page.goto('/about')
+    await expect(page.getByRole('heading', { level: 1, name: 'Built and run by students' })).toBeVisible()
+    const main = page.locator('main')
+    await expect(main).toContainText('founded in 2018 by two high-school students')
+    await expect(main.getByRole('link', { name: 'Meet the members' })).toHaveAttribute('href', '/members')
+    expect((await main.textContent()) ?? '').not.toContain('Grades 3')
+  })
+
+  test('members page: current and past teams with photos', async ({ page }) => {
+    await page.goto('/members')
+    await expect(page.getByRole('heading', { level: 1, name: 'Members' })).toBeVisible()
+    const team = (name: string) =>
+      page.locator('section').filter({ has: page.getByRole('heading', { level: 2, name }) })
+    const current = team('Current team')
+    const past = team('Past team')
+    for (const n of ['Aydin', 'Victor', 'Ryan', 'Aarav', 'Oliver', 'Minkyul']) await expect(current.first()).toContainText(n)
+    for (const n of ['Johnny', 'Ojus']) await expect(past.first()).toContainText(n)
+    expect(await page.locator('img[alt^="Photo of "]').count()).toBeGreaterThanOrEqual(10)
   })
 })
 
@@ -158,12 +196,12 @@ test.describe('SEO and system routes', () => {
     expect((await res.text()).toLowerCase()).toContain('sitemap')
   })
 
-  test('sitemap.xml lists all four routes', async ({ request }) => {
+  test('sitemap.xml lists all five routes', async ({ request }) => {
     const res = await request.get('/sitemap.xml')
     expect(res.status()).toBe(200)
     const xml = await res.text()
-    for (const p of ['/programs', '/about', '/code.org']) expect(xml).toContain(p)
-    expect((xml.match(/<loc>/g) ?? []).length).toBe(4)
+    for (const p of ['/courses', '/members', '/about', '/competition']) expect(xml).toContain(p)
+    expect((xml.match(/<loc>/g) ?? []).length).toBe(5)
   })
 
   test('opengraph image is a png', async ({ request }) => {
@@ -177,5 +215,6 @@ test.describe('SEO and system routes', () => {
     expect(res?.status()).toBe(404)
     await expect(page.locator('h1')).toHaveCount(1)
     await expect(page.locator('main a[href="/"]').first()).toBeVisible()
+    await expect(page.locator('main').getByRole('link', { name: 'Courses' })).toBeVisible()
   })
 })

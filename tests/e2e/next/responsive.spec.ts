@@ -66,12 +66,12 @@ for (const { w, h } of VIEWPORTS) {
         await toggle.focus()
         await page.keyboard.press('Enter')
         await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-        await expect(page.getByRole('link', { name: /programs/i }).first()).toBeVisible()
+        await expect(page.getByRole('link', { name: /courses/i }).first()).toBeVisible()
         await page.keyboard.press('Escape')
         await expect(toggle).toHaveAttribute('aria-expanded', 'false')
       } else {
         const nav = header.getByRole('navigation').first()
-        await expect(nav.getByRole('link', { name: /programs/i })).toBeVisible()
+        await expect(nav.getByRole('link', { name: /courses/i })).toBeVisible()
         await expect(nav.getByRole('link', { name: /about/i })).toBeVisible()
       }
     })

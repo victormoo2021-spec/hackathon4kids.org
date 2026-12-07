@@ -37,7 +37,6 @@ test('gsap chunk aborted: the static page is complete', async ({ page }) => {
   await page.goto('/')
   await scrollThrough(page, { step: 600, delay: 20 })
   expect(await restless(page)).toEqual([])
-  await expect(page.locator('#class-size [data-crowd-n]')).toHaveText('20')
 })
 
 test.describe('reduced motion', () => {
@@ -53,15 +52,15 @@ test.describe('reduced motion', () => {
   })
 })
 
-test('home -> /programs -> home leaves no leaked triggers', async ({ page }) => {
+test('home -> /courses -> home leaves no leaked triggers', async ({ page }) => {
   await page.goto('/?gate')
   await armed(page)
-  // lazy Crowd/JoinFx register their triggers after the DOM scenes: wait until the count stops changing
+  // lazy JoinFx register their triggers after the DOM scenes: wait until the count stops changing
   let first = -1
   await expect.poll(async () => { const n = await count(page); const same = n === first; first = n; return same }, { intervals: [1000], timeout: 15000 }).toBe(true)
   expect(first).toBeGreaterThan(5)
-  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('footer a[href="/programs"]')!.click()) // client-side nav without scrolling: scroll position decides which scenes arm (C3)
-  await expect(page).toHaveURL(/\/programs/)
+  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('footer a[href="/courses"]')!.click()) // client-side nav without scrolling: scroll position decides which scenes arm (C3)
+  await expect(page).toHaveURL(/\/courses/)
   await page.goBack()
   await expect(page).toHaveURL(/\/(\?gate)?$/)
   await expect.poll(() => count(page), { timeout: 15000 }).toBe(first)
